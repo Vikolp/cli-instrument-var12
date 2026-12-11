@@ -1,5 +1,5 @@
 start: definition* value?
-definition: "def" NAME ":=" value ";"
+definition: _DEF NAME ":=" value ";"
 
 ?value: NUMBER                  -> number
       | STRING                  -> string
@@ -11,9 +11,10 @@ array: "'(" value* ")"
 mapping: "([" [pair ("," pair)* ","?] "])"
 pair: NAME ":" value
 
+_DEF: /def(?![a-zA-Z0-9])/
 NAME: /[a-zA-Z][a-zA-Z0-9]*/
 NUMBER: /[+-]?(?:[1-9][0-9]*|0)(?![a-zA-Z0-9])/
-STRING: /@"(?:[^"\\\r\n]|\\(?:["\\\/bfnrt]|u[0-9a-fA-F]{4}))*"/
+STRING: /@"(?:[^"\\\x00-\x1f]|\\(?:["\\\/bfnrt]|u[0-9a-fA-F]{4}))*"/
 COMMENT: /(?ms:^=begin[ \t]*\r?$.*?^=cut[ \t]*\r?$)/
 %import common.WS
 %ignore WS

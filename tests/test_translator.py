@@ -53,7 +53,8 @@ def nested := '( ${options} '(@"текст" ([yes : ([])]) ));
         for source in [
             "01", "1abc", "'(1 +02)", "'(1", "([a:1 b:2])",
             '@"без конца', "def a := 1", "([a_b:1])",
-            "=begin\nбез конца", "([a:1)", "1 2",
+            '@"a\tb"', "=begin\nбез конца", "([a:1)", "1 2",
+            "defa := 1;",
         ]:
             with self.subTest(source=source):
                 with self.assertRaisesRegex(ConfigError, "строка .*столбец"):
